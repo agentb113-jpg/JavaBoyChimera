@@ -1,0 +1,7 @@
+{
+  "name": "BB Bold GBC",
+  "description": "BlackBerry Bold 9900/9930 GameBoy Color Emulator & Legacy Hardware Experience",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
