@@ -3,7 +3,7 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/bb_bold_gbc_icon_1786602050034"
+        android:drawable="@drawable/javaboy_chimera_logo_1786769861165"
         android:gravity="center" />
 </layer-list>
 

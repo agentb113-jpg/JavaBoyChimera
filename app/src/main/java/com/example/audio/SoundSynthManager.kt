@@ -167,11 +167,11 @@ class SoundSynthManager(private val context: Context) {
                         .build()
                 )
                 .setBufferSizeInBytes(bufferSize)
-                .setTransferMode(AudioTrack.MODE_STATIC)
+                .setTransferMode(AudioTrack.MODE_STREAM)
                 .build()
 
-            audioTrack.write(samples, 0, samples.size)
             audioTrack.play()
+            audioTrack.write(samples, 0, samples.size)
 
             Handler(Looper.getMainLooper()).postDelayed({
                 try {

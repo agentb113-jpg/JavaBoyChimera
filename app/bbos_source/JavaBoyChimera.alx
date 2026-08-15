@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<loader version="1.0">
+    <application id="JavaBoyChimera">
+        <name>JavaBoyChimera</name>
+        <description>Native Game Boy Color Emulator with JavaBoyChimera custom theme for BlackBerry Bold (OS 7.1)</description>
+        <version>1.5.0</version>
+        <vendor>JavaBoyChimera Labs</vendor>
+        <copyright>Copyright (c) 2026</copyright>
+        <fileset target="7.1.0">
+            <directory>bin</directory>
+            <files>
+                JavaBoyChimera.cod
+            </files>
+        </fileset>
+        <application id="com.javaboy.chimera">
+            <codset>
+                <cod>JavaBoyChimera.cod</cod>
+            </codset>
+        </application>
+    </application>
+</loader>

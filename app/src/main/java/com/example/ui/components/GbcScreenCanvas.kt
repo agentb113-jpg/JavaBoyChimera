@@ -29,14 +29,9 @@ fun GbcScreenCanvas(
     showScanlines: Boolean,
     modifier: Modifier = Modifier
 ) {
-    val bitmap = remember {
-        Bitmap.createBitmap(160, 144, Bitmap.Config.ARGB_8888)
+    val imageBitmap = remember(frameData.pixels) {
+        Bitmap.createBitmap(frameData.pixels, 160, 144, Bitmap.Config.ARGB_8888).asImageBitmap()
     }
-    val imageBitmap = remember(bitmap) {
-        bitmap.asImageBitmap()
-    }
-
-    bitmap.setPixels(frameData.pixels, 0, 160, 0, 0, 160, 144)
 
     Box(
         modifier = modifier

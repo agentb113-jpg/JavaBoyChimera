@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "BB Bold GBC"
+rootProject.name = "JavaBoyChimera"
 
 include(":app")

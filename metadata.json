@@ -1,6 +1,6 @@
 {
-  "name": "BB Bold GBC",
-  "description": "BlackBerry Bold 9900/9930 GameBoy Color Emulator & Legacy Hardware Experience",
+  "name": "JavaBoyChimera",
+  "description": "Game Boy Color emulator featuring the JavaBoyChimera custom retro theme and BlackBerry hardware experience",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

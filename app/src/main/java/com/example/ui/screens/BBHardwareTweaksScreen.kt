@@ -326,6 +326,67 @@ fun BBHardwareTweaksScreen(
             }
         }
 
+        // Section: Chimera OS & Ecosystem Projects Hub
+        item {
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("card_chimera_ecosystem"),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFF1C1B1F)),
+                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF8BAC0F)) // Lime Green border matching the custom logo
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.DeveloperBoard, contentDescription = null, tint = Color(0xFF8BAC0F))
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "Chimera Ecosystem & Repositories",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFFE6E1E5)
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "Unified open-source operating systems, launchers, and emulator environments:",
+                        fontSize = 11.sp,
+                        color = Color(0xFF938F99)
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    // Project 1: JavaBoyChimera
+                    EcosystemProjectRow(
+                        title = "JavaBoyChimera (Current App)",
+                        desc = "Retro Game Boy Color emulator custom-themed and configured for full Android & BlackBerry Bold OS 7.1 support.",
+                        path = "github.com/agentb113-jpg/JavaBoyChimera"
+                    )
+
+                    // Project 2: ChimeraOS
+                    EcosystemProjectRow(
+                        title = "ChimeraOS (by Droidberg7000)",
+                        desc = "The modern couch gaming operating system designed for handhelds, consoles, and custom retro rigs.",
+                        path = "github.com/agentb113-jpg/ChimeraOS"
+                    )
+
+                    // Project 3: chimera-launcher
+                    EcosystemProjectRow(
+                        title = "chimera-launcher",
+                        desc = "A tailored and responsive launcher interface optimized for retro hardware setups and couch play.",
+                        path = "github.com/agentb113-jpg/chimera-launcher"
+                    )
+
+                    // Project 4: ChimeraCarPal
+                    EcosystemProjectRow(
+                        title = "ChimeraCarPal",
+                        desc = "Smart embedded car-pal controller interface designed to bridge dashboard hardware parameters seamlessly.",
+                        path = "github.com/agentb113-jpg/ChimeraCarPal"
+                    )
+                }
+            }
+        }
+
         // Section 4: BBOS 7.1 Native Installer & Pre-signed Manifest Generator
         item {
             val bbosManifest = remember { viewModel.generateBBOSManifest() }
@@ -413,5 +474,63 @@ fun KeyMappingRow(keyStr: String, actionStr: String) {
     ) {
         Text(text = keyStr, fontWeight = FontWeight.Bold, color = Color(0xFFD0BCFF), fontSize = 12.sp)
         Text(text = actionStr, color = Color(0xFFE6E1E5), fontSize = 12.sp)
+    }
+}
+
+@Composable
+fun EcosystemProjectRow(title: String, desc: String, path: String) {
+    val clipboardManager = LocalClipboardManager.current
+    var copiedLabel by remember { mutableStateOf("") }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 6.dp)
+            .background(Color(0xFF2B2930), RoundedCornerShape(8.dp))
+            .padding(12.dp)
+    ) {
+        Text(
+            text = title,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color(0xFF8BAC0F) // Lime green highlight
+        )
+        Spacer(modifier = Modifier.height(2.dp))
+        Text(
+            text = desc,
+            fontSize = 11.sp,
+            color = Color(0xFFE6E1E5)
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        
+        Button(
+            onClick = {
+                clipboardManager.setText(AnnotatedString("https://$path"))
+                copiedLabel = "Copied link!"
+            },
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1C1B1F)),
+            shape = RoundedCornerShape(4.dp),
+            modifier = Modifier.fillMaxWidth(),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 4.dp, horizontal = 8.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = path,
+                    fontFamily = FontFamily.Monospace,
+                    fontSize = 10.sp,
+                    color = Color(0xFF8BAC0F)
+                )
+                Text(
+                    text = if (copiedLabel.isNotEmpty()) copiedLabel else "Copy Link",
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFFD0BCFF)
+                )
+            }
+        }
     }
 }

@@ -1,0 +1,8 @@
+Manifest-Version: 1.0
+MIDlet-Version: 1.5.0
+MIDlet-Vendor: JavaBoyChimera Labs
+MIDlet-Jar-URL: JavaBoyChimera.jar
+MicroEdition-Profile: MIDP-2.0
+MicroEdition-Configuration: CLDC-1.1
+MIDlet-Name: JavaBoyChimera
+RIM-MIDlet-Flags-1: 0

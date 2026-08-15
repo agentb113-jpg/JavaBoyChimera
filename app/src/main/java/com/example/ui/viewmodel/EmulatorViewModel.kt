@@ -303,24 +303,22 @@ class EmulatorViewModel(application: Application) : AndroidViewModel(application
         return """
             <?xml version="1.0" encoding="UTF-8"?>
             <loader version="1.0">
-                <application id="BerryBoyGBC_Bold9900">
-                    <name>BerryBoy GBC Emulator</name>
-                    <description>Native Game Boy Color Emulator for BlackBerry Bold 9900/9930 (OS 7.1)</description>
-                    <version>1.4.2</version>
-                    <vendor>BerryBoy Retro Labs</vendor>
+                <application id="JavaBoyChimera_Bold9900">
+                    <name>JavaBoyChimera</name>
+                    <description>Native Game Boy Color Emulator with JavaBoyChimera theme for BlackBerry Bold (OS 7.1)</description>
+                    <version>1.5.0</version>
+                    <vendor>JavaBoyChimera Labs</vendor>
                     <copyright>Copyright (c) 2026</copyright>
                     <fileset target="7.1.0">
                         <directory>bin</directory>
                         <files>
-                            BerryBoy.cod
-                            BerryBoy-1.cod
-                            BerryBoy-2.cod
+                            JavaBoyChimera.cod
                         </files>
                     </fileset>
                     <alx>
-                        <application id="com.berryboy.gbc.bold">
+                        <application id="com.javaboy.chimera">
                             <codset>
-                                <cod>BerryBoy.cod</cod>
+                                <cod>JavaBoyChimera.cod</cod>
                             </codset>
                         </application>
                     </alx>
